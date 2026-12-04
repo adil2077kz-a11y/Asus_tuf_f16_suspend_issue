@@ -1,0 +1,4 @@
+# Fix for Realtek RTL8852BE (PCI ID 10ec:b852) hanging the system on resume.
+# Forbid the D3cold power state for the card: after D3cold it does not come
+# back ("not ready 65535ms after resume; giving up") and resume stalls >1 min.
+ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10ec", ATTR{device}=="0xb852", ATTR{d3cold_allowed}="0"
